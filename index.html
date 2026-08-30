@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>潜影 · latentshadow.top</title>
+<meta name="description" content="潜影——曝光之后，显影之前。一个关于摄影的地方。">
+<style>
+  :root {
+    --bg: #0b0b0d;
+    --ink: #e8e4dc;
+    --dim: #8a8578;
+    --safelight: #c2402a; /* 暗房安全灯红 */
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+    display: flex; flex-direction: column;
+    min-height: 100vh;
+  }
+  .glow {
+    position: fixed; top: -30vh; right: -20vw;
+    width: 60vw; height: 60vw; border-radius: 50%;
+    background: radial-gradient(circle, rgba(194,64,42,.14) 0%, rgba(194,64,42,0) 70%);
+    animation: breathe 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes breathe { 0%,100% { opacity:.5; } 50% { opacity:1; } }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 6vw;
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 12px; letter-spacing: .18em; color: var(--dim);
+    text-transform: uppercase;
+  }
+  header .mark { color: var(--safelight); }
+  main {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    padding: 0 6vw; max-width: 900px;
+  }
+  h1 {
+    font-size: clamp(44px, 8vw, 96px);
+    font-weight: 400; letter-spacing: .12em; line-height: 1.15;
+  }
+  h1 .en { display:block; font-size: clamp(14px,2vw,18px); letter-spacing:.5em; color: var(--dim); margin-top: 18px; }
+  .divider { width: 64px; height: 1px; background: var(--safelight); margin: 36px 0; }
+  p.lede { font-size: 17px; line-height: 2; color: var(--dim); max-width: 34em; }
+  .status {
+    margin-top: 42px;
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 12px; letter-spacing: .22em; color: var(--safelight);
+  }
+  .status::before { content: "● "; animation: blink 2.4s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+  footer {
+    padding: 26px 6vw;
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 11px; letter-spacing: .16em; color: #4a463e;
+    display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <header>
+    <span>latentshadow<span class="mark">.top</span></span>
+    <span>暗房 · NO.001</span>
+  </header>
+  <main>
+    <h1>潜 影<span class="en">LATENT&nbsp;SHADOW</span></h1>
+    <div class="divider"></div>
+    <p class="lede">曝光之后，显影之前，光已经在胶片的乳剂里写下一切——只是肉眼看不见。这层看不见的影像，叫潜影。这里存放我按下快门之后的那些等待显影的时刻。</p>
+    <div class="status">IN DEVELOPMENT · 正在显影</div>
+  </main>
+  <footer>
+    <span>© 2026 latentshadow.top</span>
+    <span>SHOT ON FILM · HOSTED ON WORKERS</span>
+  </footer>
+</body>
+</html>
