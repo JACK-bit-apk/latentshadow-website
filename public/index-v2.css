@@ -1,0 +1,81 @@
+/* ============================================================
+   index-v2 — 情绪曲线增强样式（附加于 style.css 之上）
+   阶段：好奇 → 沉浸 → 共鸣 → 向往 → 行动
+   ============================================================ */
+
+/* ---------- 阶段3 · 共鸣（幕后） ---------- */
+.story {
+  background: #FDFBF6; /* 共鸣段：画面与文字一起"变暖" */
+}
+
+.story-mono {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  max-width: 780px;
+  margin: 0 0 clamp(48px, 6vw, 80px);
+  padding: clamp(24px, 3vw, 40px) clamp(28px, 4vw, 56px);
+  background: var(--bg);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+}
+.story-mono em {
+  color: var(--accent-ink);
+  font-style: italic;
+}
+
+.story-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(18px, 2.6vw, 34px);
+  margin-bottom: clamp(60px, 8vw, 110px);
+}
+.story-card {
+  position: relative;
+  padding: clamp(24px, 2.6vw, 34px) clamp(22px, 2.4vw, 30px);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: transform 0.5s var(--ease), border-color 0.5s ease, box-shadow 0.5s ease;
+}
+.story-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 118, 0, 0.4);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+}
+.story-time {
+  display: block;
+  font-family: var(--font-head);
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--accent-ink);
+  margin-bottom: 6px;
+}
+.story-place {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.32em;
+  color: var(--text-2);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.story-line {
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.9;
+}
+
+/* ---------- 阶段5 · 行动（留白收束） ---------- */
+.join-text + .join-text {
+  margin-top: -clamp(18px, 2.4vw, 26px);
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .story-cards { grid-template-columns: 1fr; }
+}
