@@ -1,378 +1,246 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="临大的光，你看见过吗？一临新媒体中心·摄影部 —— 用快门替校园留住清晨、雨夜与掌声。">
-  <title>摄影部 · SHUTTER — 一临新媒体中心</title>
-  <link rel="icon" href="data:,">
-  <!-- Google Fonts: Playfair Display (Latin display) + Inter (body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="index-v2.css">
-  <link rel="stylesheet" href="final.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="冬至快乐 · 点击游玩合成大饺子。潜影 latentshadow.top 新页面筹备设计中，敬请期待。">
+  <title>冬至快乐 · 合成大饺子 — 潜影 latentshadow.top</title>
+  <link rel="icon" href="assets/dumplings/lv5.png" type="image/png">
+  <link rel="stylesheet" href="vendor/fabric/fabric.css">
+  <link rel="stylesheet" href="vendor/fabric/pull-cord.css">
+  <link rel="stylesheet" href="winter-solstice.css">
 </head>
-<body>
+<body class="fui">
+  <!-- Background drifting winter snow -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-  <!-- ============ Preloader · 快门按下前的黑暗 ============ -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <span class="preloader-aperture" aria-hidden="true"></span>
-      <span class="preloader-text">SHUTTER</span>
+  <!-- Fabric Kit Pull Cord: pull down to click & switch Dark Winter Night / Light Snow Day -->
+  <div class="cord-dock fui-pull-cord" title="向下拉动拉绳，切换冬夜 / 雪昼主题">
+    <div class="pcd" id="theme-cord" style="--pcd-len: 108px">
+      <div class="pcd-mount" aria-hidden="true"></div>
+      <svg class="pcd-svg" aria-hidden="true">
+        <path class="pcd-cord"></path>
+        <path class="pcd-twist"></path>
+        <path class="pcd-hit"></path>
+      </svg>
+      <button
+        type="button"
+        class="pcd-pull"
+        role="switch"
+        aria-checked="false"
+        aria-label="拉绳切换深浅主题"
+      ></button>
     </div>
+    <span class="cord-hint" id="cord-hint">拉绳切昼夜</span>
   </div>
 
-  <!-- ============ Scroll progress ============ -->
-  <div class="progress" id="progress" aria-hidden="true"><span id="progress-bar"></span></div>
-
-  <!-- ============ Navigation ============ -->
-  <header class="nav" id="nav">
-    <a class="nav-logo" href="#hero" data-scroll>
-      <span class="nav-logo-mark" aria-hidden="true"></span>
-      <span class="nav-logo-text">摄影部 <em>SHUTTER</em></span>
-    </a>
-    <nav class="nav-links" id="nav-links" aria-label="主导航">
-      <a href="#works" data-scroll>看见</a>
-      <a href="#story" data-scroll>幕后</a>
-      <a href="#team" data-scroll>同行</a>
-      <a href="#activities" data-scroll>生活</a>
-      <a href="#join" class="nav-cta" data-scroll>加入我们</a>
-    </nav>
-    <button class="nav-burger" id="nav-burger" aria-label="打开菜单" aria-expanded="false">
-      <span></span><span></span>
-    </button>
-  </header>
-
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <nav class="mobile-links">
-      <a href="#works" data-scroll>看见</a>
-      <a href="#story" data-scroll>幕后</a>
-      <a href="#team" data-scroll>同行</a>
-      <a href="#activities" data-scroll>生活</a>
-      <a href="#join" data-scroll>加入我们</a>
-    </nav>
-    <p class="mobile-menu-foot">一临 · 新媒体中心 · 摄影部</p>
-  </div>
-
-  <main>
-
-    <!-- ============ 阶段1 · 好奇 —— 第一屏不解释，只提问 ============ -->
-    <section class="hero" id="hero">
-      <div class="hero-media" id="hero-media">
-        <img class="hero-img" id="hero-img" src="img/hero-stage.jpg" alt="礼堂舞台前的部门合影，横幅与灯光之间" width="2560" height="1236" fetchpriority="high">
-      </div>
-      <div class="hero-scrim" aria-hidden="true"></div>
-
-      <div class="hero-content">
-        <p class="hero-kicker hero-el">一临 · 新媒体中心 · 摄影部 <span class="kicker-line"></span></p>
-        <h1 class="hero-title">
-          <span class="title-line title-line-1"><span class="title-mask"><span class="title-inner">你有多久，没有</span></span></span>
-          <span class="title-line title-line-2"><span class="title-mask"><span class="title-inner">好好看一看了？</span></span></span>
-        </h1>
-        <p class="hero-sub hero-el">取景框替校园收着清晨、雨夜与掌声。<br>往下走，看看它到底看见了什么。</p>
-        <div class="hero-actions hero-el">
-          <a class="btn btn-primary" href="#works" data-scroll>再靠近一点 <span class="btn-arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost btn-ghost-light" href="#join" data-scroll>我想加入</a>
-        </div>
+  <div class="page-shell">
+    <!-- Top: Snow-capped "冬至快乐" + Subtitle -->
+    <header class="ws-header">
+      <div class="ws-kicker">
+        <span class="ws-kicker-dot" aria-hidden="true"></span>
+        <span>WINTER SOLSTICE · 潜影 LATENTSHADOW</span>
       </div>
 
-      <div class="hero-foot hero-el">
-        <span class="hero-foot-line" aria-hidden="true"></span>
-        <span>EST. 2018 — 快门不止</span>
-        <span class="hero-scroll" aria-hidden="true">
-          <span class="hero-scroll-dot"></span>
-        </span>
-        <span>SCROLL</span>
-      </div>
-    </section>
+      <button
+        type="button"
+        class="snow-title-btn"
+        id="snow-title-btn"
+        aria-label="冬至快乐，点击可抖落积雪"
+        title="点一下抖落积雪"
+      >
+        <svg class="snow-title-svg" viewBox="0 0 600 138" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="冬至快乐">
+          <defs>
+            <!-- Back snow mound behind the lettering -->
+            <linearGradient id="snowBackGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--ws-snow-mid)" stop-opacity="0.72"/>
+              <stop offset="65%" stop-color="var(--ws-snow-shade)" stop-opacity="0.48"/>
+              <stop offset="100%" stop-color="var(--ws-snow-shade)" stop-opacity="0"/>
+            </linearGradient>
+            <!-- Front snow drift hugging the feet of the letters -->
+            <linearGradient id="snowFootGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--ws-snow-top)"/>
+              <stop offset="58%" stop-color="var(--ws-snow-mid)"/>
+              <stop offset="88%" stop-color="var(--ws-snow-shade)" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="var(--ws-snow-shade)" stop-opacity="0.18"/>
+            </linearGradient>
+            <!-- Soft ground shadow under the snow bank -->
+            <filter id="snowFootShadow" x="-8%" y="-25%" width="116%" height="170%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="var(--ws-snow-shadow)"/>
+            </filter>
+            <filter id="titleGlow" x="-8%" y="-12%" width="116%" height="130%">
+              <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="var(--ws-snow-shadow)"/>
+            </filter>
+          </defs>
 
-    <!-- ============ 阶段2 · 沉浸 —— 纯画面，无文字打扰 ============ -->
-    <section class="works section" id="works">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker"><span class="kicker-num">01</span> LOOK · 看见</p>
-          <h2 class="section-title">
-            <span class="st-line"><span class="st-inner">镜头之下</span></span>
-            <span class="st-line"><span class="st-inner">皆为风景</span></span>
-          </h2>
-          <p class="section-sub">不用急着往下翻。这里没有文字——只有你，和画面。<br>点开任意一张，进入全屏预览。</p>
-        </header>
-      </div>
+          <!-- Layer 1: Back snow drift behind letter feet for depth -->
+          <path
+            d="M84,116 C110,96 146,93 184,101 C218,91 258,90 298,100 C338,91 378,90 416,100 C454,92 492,96 516,116 C480,124 410,126 300,126 C190,126 120,124 84,116 Z"
+            fill="url(#snowBackGrad)"
+          />
 
-      <div class="masonry" id="masonry">
-        <figure class="m-item reveal" style="--ar: 3 / 2" data-caption="城市切片 · CITY SLICES">
-          <button class="m-media" type="button" aria-label="城市切片 — 城市夜景与摩天轮">
-            <img src="img/w1-citynight.jpg" alt="城市夜景，摩天轮的光环" loading="lazy" width="1800" height="1200">
-          </button>
-        </figure>
-        <figure class="m-item reveal" style="--ar: 2 / 3" data-caption="夜樱 · NIGHT BLOSSOM">
-          <button class="m-media" type="button" aria-label="夜樱 — 夜色里的白色花枝">
-            <img src="img/w5-nightblossom.jpg" alt="夜色中的白色花枝" loading="lazy" width="1200" height="1800">
-          </button>
-        </figure>
-        <figure class="m-item reveal" style="--ar: 4 / 3" data-caption="春燕 · SWALLOWS">
-          <button class="m-media" type="button" aria-label="春燕 — 电线上的燕群">
-            <img src="img/w6-swallows.jpg" alt="蓝天电线上的一群燕子" loading="lazy" width="1800" height="1350">
-          </button>
-        </figure>
-        <figure class="m-item reveal" style="--ar: 3 / 2" data-caption="静止的风 · STILL AIR">
-          <button class="m-media" type="button" aria-label="静止的风 — 雾中的湖面">
-            <img src="img/w2-mistlake.jpg" alt="晨雾中的湖面与水草" loading="lazy" width="1800" height="1200">
-          </button>
-        </figure>
-        <figure class="m-item reveal" style="--ar: 1 / 1" data-caption="城与海 · SHORELINE">
-          <button class="m-media" type="button" aria-label="城与海 — 浪与礁石">
-            <img src="img/w3-shore.jpg" alt="海浪拍打礁石" loading="lazy" width="1800" height="1800">
-          </button>
-        </figure>
-        <figure class="m-item reveal" style="--ar: 3 / 2" data-caption="春信 · SPRING POST">
-          <button class="m-media" type="button" aria-label="春信 — 枝头的粉色花">
-            <img src="img/w11-spring.jpg" alt="枝头的粉色春花" loading="lazy" width="1800" height="1200">
-          </button>
-        </figure>
-        <figure class="m-item reveal" style="--ar: 3 / 2" data-caption="晚风与月 · MOONRISE">
-          <button class="m-media" type="button" aria-label="晚风与月 — 夜市灯下的月亮">
-            <img src="img/w4-moon.jpg" alt="夜市灯笼与空中的月亮" loading="lazy" width="1800" height="1200">
-          </button>
-        </figure>
-        <figure class="m-item reveal" style="--ar: 3 / 2" data-caption="框景 · FRAMED">
-          <button class="m-media" type="button" aria-label="框景 — 红窗里的桥">
-            <img src="img/w7-framed.jpg" alt="红色窗框里的石桥" loading="lazy" width="1800" height="1200">
-          </button>
-        </figure>
-        <figure class="m-item reveal" style="--ar: 4 / 3" data-caption="落花 · FALLEN PETALS">
-          <button class="m-media" type="button" aria-label="落花 — 树下的白色花瓣">
-            <img src="img/w9-petals.jpg" alt="树干下落满的白色花瓣" loading="lazy" width="1800" height="1350">
-          </button>
-        </figure>
-        <figure class="m-item reveal" style="--ar: 3 / 2" data-caption="檐下 · UNDER THE EAVE">
-          <button class="m-media" type="button" aria-label="檐下 — 彩绘的匾额">
-            <img src="img/w8-gate.jpg" alt="彩绘檐下的匾额" loading="lazy" width="1800" height="1200">
-          </button>
-        </figure>
-        <figure class="m-item reveal" style="--ar: 21 / 9" data-caption="园 · THE GARDEN">
-          <button class="m-media" type="button" aria-label="园 — 全景的园林池畔">
-            <img src="img/w12-garden.jpg" alt="园林池畔的宽幅全景" loading="lazy" width="1800" height="665">
-          </button>
-        </figure>
-        <figure class="m-item reveal" style="--ar: 3 / 2" data-caption="秋 · AUTUMN LEAVES">
-          <button class="m-media" type="button" aria-label="秋 — 木栏上的红叶">
-            <img src="img/w10-autumn.jpg" alt="木栏上散落的红叶" loading="lazy" width="1800" height="1200">
-          </button>
-        </figure>
-      </div>
-    </section>
+          <!-- Layer 2: Base calligraphy/serif lettering standing in the snow -->
+          <g filter="url(#titleGlow)">
+            <text x="300" y="98" text-anchor="middle" class="snow-title-text">冬至快乐</text>
+          </g>
 
-    <!-- ============ 阶段3 · 共鸣 —— 从"看作品"到"看人" ============ -->
-    <section class="story section" id="story">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker"><span class="kicker-num">02</span> BACKSTAGE · 幕后</p>
-          <h2 class="section-title">
-            <span class="st-line"><span class="st-inner">快门之外</span></span>
-            <span class="st-line"><span class="st-inner">还有整条故事线</span></span>
-          </h2>
-        </header>
+          <!-- Layer 3: Front undulating snow bank gently covering the feet of 冬 · 至 · 快 · 乐 -->
+          <g filter="url(#snowFootShadow)">
+            <path
+              d="M78,118
+                 C96,108 118,105 142,108
+                 C162,110 176,100 198,101
+                 C218,102 232,110 256,108
+                 C279,106 293,97 314,100
+                 C334,103 348,111 372,108
+                 C394,105 408,98 430,101
+                 C452,104 468,110 492,107
+                 C508,105 520,111 524,117
+                 C512,124 472,127 418,126
+                 C368,125 332,128 296,127
+                 C248,126 202,128 156,126
+                 C118,125 88,123 78,118 Z"
+              fill="url(#snowFootGrad)"
+              stroke="var(--ws-snow-outline)"
+              stroke-width="1.15"
+              stroke-linejoin="round"
+            />
+            <!-- Subtle crisp snow ridge highlight -->
+            <path
+              d="M94,115 C114,107 134,107 154,109 C174,110 186,103 204,104 C224,105 240,111 262,109 C282,107 296,100 315,103 C335,106 350,112 374,109 C395,107 410,101 430,104 C452,107 472,111 504,110"
+              fill="none"
+              stroke="var(--ws-snow-top)"
+              stroke-width="2"
+              stroke-linecap="round"
+              opacity="0.88"
+            />
+          </g>
 
-        <p class="story-mono reveal">「把一临，<em>装进取景器</em>。」<br>——我们的招新主题，也是日常。</p>
+          <!-- Scattered small snow drifts & sparkles at the base -->
+          <g fill="var(--ws-snow-top)">
+            <ellipse cx="64" cy="121" rx="8" ry="2.6" opacity="0.65"/>
+            <ellipse cx="538" cy="120" rx="9" ry="2.8" opacity="0.65"/>
+            <circle cx="196" cy="99" r="2.2" opacity="0.9"/>
+            <circle cx="312" cy="98" r="2.4" opacity="0.92"/>
+            <circle cx="428" cy="99" r="2.1" opacity="0.88"/>
+            <circle cx="132" cy="113" r="1.6" opacity="0.78"/>
+            <circle cx="478" cy="112" r="1.7" opacity="0.8"/>
+          </g>
+        </svg>
+      </button>
 
-        <div class="story-cards">
-          <article class="story-card reveal">
-            <span class="story-time">01</span>
-            <span class="story-place">活动跟拍 · ON SITE</span>
-            <p class="story-line">晚会、运动会、毕业季——我们在现场，负责把每一个高光瞬间定格下来。</p>
-          </article>
-          <article class="story-card reveal">
-            <span class="story-time">02</span>
-            <span class="story-place">现场直播 · LIVE</span>
-            <p class="story-line">大型活动的直播机位后面也有我们。多机位、导播、OBS，直播流程从零教起。</p>
-          </article>
-          <article class="story-card reveal">
-            <span class="story-time">03</span>
-            <span class="story-place">后期出片 · POST</span>
-            <p class="story-line">Lightroom 调色，达芬奇剪辑，Ps 精修。RAW 只是素材，出片才算数。</p>
-          </article>
-        </div>
+      <p class="ws-subtitle">点击下方窗口，游玩<strong>“合成大饺子”</strong></p>
+    </header>
 
-        <div class="about-grid">
-          <div class="about-copy reveal">
-            <p>摄影部隶属于一临新媒体中心。迎新晚会的聚光灯、毕业季的挥手告别、晨光里薄雾中的教学楼——每一次重要时刻的影像，都从这里出发。</p>
-            <p>我们相信，照片是时间的琥珀。而摄影师，是那个把瞬间留下来的人。</p>
-            <p class="about-sign">— 摄影部全体</p>
+    <!-- Center: Framed Wide Game Window (matching sketch) -->
+    <main class="game-window" id="game-window" aria-label="合成大饺子游戏窗口">
+      <!-- Top HUD bar -->
+      <div class="window-bar">
+        <div class="bar-scores">
+          <div class="stat-chip accent">
+            <span class="stat-label">得分</span>
+            <span class="stat-value" id="score-val">0</span>
           </div>
-          <figure class="about-figure reveal">
-            <div class="figure-frame">
-              <!-- 幕后区配图待定：暂用屋檐占位，提供新图后替换 -->
-              <img src="img/about-eave.jpg" alt="江南屋檐的一角，檐角指天" loading="lazy" width="1800" height="1350">
+          <div class="stat-chip">
+            <span class="stat-label">最高</span>
+            <span class="stat-value" id="best-val">0</span>
+          </div>
+        </div>
+
+        <div class="bar-next" aria-live="polite">
+          <div class="next-thumb-wrap">
+            <img id="next-img" src="assets/dumplings/lv1.png" alt="下一个饺子">
+          </div>
+          <div class="next-meta">
+            <span class="next-kicker">下一个</span>
+            <span class="next-name" id="next-name">白菜豆腐</span>
+          </div>
+        </div>
+
+        <div class="bar-actions">
+          <button type="button" class="fui-btn" id="btn-sound" aria-pressed="true" title="开关合成音效">
+            <span id="sound-icon" aria-hidden="true">🔊</span>
+            <span id="sound-label">音效</span>
+          </button>
+          <button type="button" class="fui-btn" id="btn-restart" title="重新开始一局">
+            <span aria-hidden="true">↻</span>
+            <span>重开</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Inner Split Stage: Physics Bowl + 11-Tier Dumpling Codex -->
+      <div class="window-stage">
+        <section class="bowl-column" id="bowl-column">
+          <div class="king-banner" id="king-banner" role="status" aria-live="polite">
+            🎉 合成成功！冬至金饺王出锅啦！
+          </div>
+
+          <div class="bowl-frame" id="bowl-frame">
+            <canvas id="game-canvas" width="420" height="536"></canvas>
+
+            <!-- Click-to-start veil -->
+            <div class="stage-overlay" id="start-overlay">
+              <div class="overlay-card">
+                <img class="overlay-hero-sprite" src="assets/dumplings/lv5.png" alt="咬口饺子">
+                <h2 class="overlay-title">合成大饺子</h2>
+                <p class="overlay-desc">
+                  移动准星并点击落下咬口饺子<br>
+                  两个相同馅料相碰即可升级<br>
+                  看看能不能合出 <strong>Lv.11 冬至金饺王</strong>！
+                </p>
+                <button type="button" class="fui-btn primary" id="btn-start">点击开始下锅</button>
+              </div>
             </div>
-            <figcaption>取景框里的日常 · THE DAILY VIEW</figcaption>
-          </figure>
-        </div>
 
-        <div class="stats reveal" id="stats">
-          <div class="stat no-plus">
-            <span class="stat-num">2018</span>
-            <span class="stat-label">成立那年起<br>快门从未停止</span>
+            <!-- Game Over overlay -->
+            <div class="stage-overlay hidden" id="gameover-overlay">
+              <div class="overlay-card">
+                <img class="overlay-hero-sprite" id="gameover-img" src="assets/dumplings/lv5.png" alt="最高合成饺子">
+                <h2 class="overlay-title">这锅满啦！</h2>
+                <p class="overlay-desc" id="gameover-tier">本局最高解锁：韭菜猪肉</p>
+                <div class="overlay-score-box">
+                  <div class="overlay-score-item">
+                    <span>本局得分</span>
+                    <strong class="accent" id="final-score">0</strong>
+                  </div>
+                  <div class="overlay-score-item">
+                    <span>历史最高</span>
+                    <strong id="final-best">0</strong>
+                  </div>
+                </div>
+                <button type="button" class="fui-btn primary" id="btn-retry">再来一锅</button>
+              </div>
+            </div>
           </div>
-          <div class="stat no-plus">
-            <span class="stat-num">全流程</span>
-            <span class="stat-label">跟拍 · 直播 · 后期<br>一条龙前辈带教</span>
+        </section>
+
+        <!-- Side Evolution Ledger -->
+        <aside class="codex-column" aria-label="饺子馅料进化图鉴">
+          <div class="codex-head">
+            <span class="codex-title">馅料进化图鉴</span>
+            <span class="codex-progress" id="codex-progress">1 / 11</span>
           </div>
-          <div class="stat no-plus">
-            <span class="stat-num">手把手</span>
-            <span class="stat-label">零基础也没关系<br>从第一张照片开始教起</span>
+          <div class="codex-list" id="codex-list"></div>
+          <div class="codex-foot">
+            操作：鼠标 / 手指左右瞄准，点击或松手落饺；支持键盘 ← → 移动、空格落下。
           </div>
-        </div>
+        </aside>
       </div>
-    </section>
+    </main>
 
-    <!-- ============ 阶段4 · 向往 —— 从"他们"到"你也能" ============ -->
-    <section class="team section" id="team">
-      <div class="container crew-grid">
-        <header class="section-head reveal crew-head">
-          <p class="kicker"><span class="kicker-num">03</span> COMPANIONS · 同行者</p>
-          <h2 class="section-title">
-            <span class="st-line"><span class="st-inner">同一种热爱</span></span>
-            <span class="st-line"><span class="st-inner">不同的取景框</span></span>
-          </h2>
-          <p class="section-sub">快门里没有天才，只有愿意早起的人。</p>
-        </header>
-
-        <figure class="crew reveal">
-          <div class="figure-frame crew-frame">
-            <img src="img/team-crew.jpg" alt="部长与副部长们的拍立得合影：部长李乾瑞，副主任高彬文，副部长郭筱达、尹康慧、金逸" loading="lazy" width="1202" height="1600">
-          </div>
-          <figcaption>同行者 · THE CREW</figcaption>
-        </figure>
+    <!-- Bottom: Coming soon message (matching sketch) + backup link -->
+    <footer class="ws-footer">
+      <p class="ws-coming-soon">新页面筹备设计中！敬请期待～</p>
+      <div class="ws-meta-links">
+        <span>潜影 · latentshadow.top</span>
+        <span aria-hidden="true">·</span>
+        <a href="shutter.html">旧版主页 (SHUTTER)</a>
       </div>
-    </section>
-
-    <!-- ============ 阶段4续 · 向往收尾 —— 未来的画面 ============ -->
-    <section class="activities section" id="activities">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker"><span class="kicker-num">04</span> LIFE · 生活</p>
-          <h2 class="section-title">
-            <span class="st-line"><span class="st-inner">拍摄之外</span></span>
-            <span class="st-line"><span class="st-inner">我们认真生活</span></span>
-          </h2>
-          <p class="section-sub">开学之后，这些都是你的位置。</p>
-        </header>
-      </div>
-
-      <div class="bento">
-        <div class="bento-cell reveal" data-label="迎新晚会 · 现场记录">
-          <img src="img/b1-gala.jpg" alt="迎新晚会大屏前的合影" loading="lazy" width="1800" height="1350">
-          <span class="bento-tag">迎新晚会</span>
-        </div>
-        <div class="bento-cell reveal" data-label="户外采风 · 边走边拍">
-          <img src="img/b2-outdoor.jpg" alt="花树下结伴采风的行人" loading="lazy" width="1800" height="1012">
-          <span class="bento-tag">户外采风</span>
-        </div>
-        <div class="bento-cell reveal" data-label="舞台与聚光 · 活动跟拍">
-          <img src="img/b3-follow.jpg" alt="观众席视角的舞台演出" loading="lazy" width="1800" height="1350">
-          <span class="bento-tag">活动跟拍</span>
-        </div>
-        <div class="bento-cell reveal" data-label="团建日常 · 张弛有度">
-          <img src="img/b4-teamfun.jpg" alt="团建活动上玩游戏的成员们" loading="lazy" width="1800" height="1350">
-          <span class="bento-tag">团建日常</span>
-        </div>
-        <div class="bento-cell reveal" data-label="毕业季企划 · 影像计划">
-          <img src="img/b5-graduate.jpg" alt="彩虹相纸上的毕业合影" loading="lazy" width="1800" height="1444">
-          <span class="bento-tag">毕业季企划</span>
-        </div>
-        <div class="bento-cell reveal" data-label="聚餐时光 · 干个杯">
-          <img src="img/b6-dinner.jpg" alt="聚餐包间里的部门大合影" loading="lazy" width="1800" height="1350">
-          <span class="bento-tag">聚餐时光</span>
-        </div>
-        <div class="bento-cell reveal" data-label="后期工作坊 · RAW 的第二次生命">
-          <img src="img/b7-editing.jpg" alt="桌上摊开的成片输出" loading="lazy" width="1800" height="1012">
-          <span class="bento-tag">后期工作坊</span>
-        </div>
-        <div class="bento-cell reveal" data-label="春日校园 · 花下长椅">
-          <img src="img/b8-morning.jpg" alt="春日校园里花树下的长椅" loading="lazy" width="1800" height="1200">
-          <span class="bento-tag">春日校园</span>
-        </div>
-        <div class="bento-cell reveal" data-label="街拍计划 · 校门口的日常">
-          <img src="img/b9-street.jpg" alt="花开的路上骑车经过的人" loading="lazy" width="1800" height="1200">
-          <span class="bento-tag">街拍计划</span>
-        </div>
-        <div class="bento-cell reveal" data-label="俯瞰街头 · 换一个角度">
-          <img src="img/daily-street.jpg" alt="从高处俯拍的街头，行人走在巷子里" loading="lazy" width="788" height="1400">
-          <span class="bento-tag">俯瞰街头</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 阶段5 · 行动 —— 情绪收束成一步 ============ -->
-    <section class="join section" id="join">
-      <div class="container join-inner">
-        <div class="join-copy">
-          <p class="kicker reveal"><span class="kicker-num">05</span> JOIN US · 加入我们</p>
-          <h2 class="join-title reveal">
-            <span class="jt-line"><span class="jt-inner">成为一临的</span></span>
-            <span class="jt-line"><span class="jt-inner">「眼睛」</span></span>
-          </h2>
-          <p class="join-text reveal">零基础？没关系。我们从构图讲起，带你认识光圈、快门与感光度的三角关系，直到你拍下第一张满意的照片。前辈带教、活动不断——唯一的要求，是你真的喜欢。</p>
-        </div>
-
-        <div class="join-side reveal">
-          <figure class="join-figure">
-            <img src="img/join.jpg" alt="台阶上阳光下的部门合影" loading="lazy" width="1800" height="1350">
-          </figure>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ============ Footer · 余韵 —— 让人带着被记住的感觉离开 ============ -->
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <p class="footer-brand">摄影部 <em>SHUTTER</em></p>
-        <p class="footer-desc">一临新媒体中心 · 摄影部<br>快门不会停。我们在这里，等你的眼睛。</p>
-      </div>
-      <nav class="footer-links" aria-label="页脚导航">
-        <a href="#works" data-scroll>看见</a>
-        <a href="#story" data-scroll>幕后</a>
-        <a href="#team" data-scroll>同行</a>
-        <a href="#activities" data-scroll>生活</a>
-        <a href="#join" data-scroll>加入</a>
-      </nav>
-      <div class="footer-meta">
-        <button class="back-top" id="back-top" type="button" aria-label="回到顶部">回到顶部 ↑</button>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>© 2026 一临新媒体中心 · 摄影部</p>
-      <p>SHUTTER EVERY MOMENT</p>
-    </div>
-  </footer>
-
-  <!-- ============ Lightbox ============ -->
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="作品预览">
-    <button class="lb-close" id="lb-close" type="button" aria-label="关闭">×</button>
-    <button class="lb-prev" id="lb-prev" type="button" aria-label="上一张">←</button>
-    <figure class="lb-figure">
-      <div class="lb-media" id="lb-media">
-        <img id="lb-img" src="" alt="">
-      </div>
-      <figcaption>
-        <span class="lb-counter" id="lb-counter">01 / 12</span>
-        <span class="lb-caption" id="lb-caption"></span>
-      </figcaption>
-    </figure>
-    <button class="lb-next" id="lb-next" type="button" aria-label="下一张">→</button>
+    </footer>
   </div>
 
-  <!-- ============ Scripts ============ -->
-  <script src="vendor/gsap.min.js"></script>
-  <script>window.gsap || document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"><\/script>');</script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
-  <script>window.ScrollTrigger || document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"><\/script>');</script>
-  <script src="script.js"></script>
+  <script src="vendor/matter.min.js"></script>
+  <script type="module" src="dumpling-game.js"></script>
 </body>
 </html>

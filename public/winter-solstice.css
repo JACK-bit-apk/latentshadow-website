@@ -1,0 +1,744 @@
+/* ============================================================
+ * Winter Solstice Homepage · latentshadow.top
+ * Dark Winter Night + Fabric Kit design language & Pull Cord
+ * ============================================================ */
+
+@font-face {
+  font-family: "SiyinSong";
+  src: url("fonts/siyinsong.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+[data-theme="dark"] {
+  --ws-bg: var(--fabric-page, #111111);
+  --ws-bg-glow: radial-gradient(72% 50% at 50% 0%, rgba(168, 206, 255, 0.09) 0%, rgba(17, 17, 17, 0) 70%);
+  --ws-bg-warm: radial-gradient(45% 40% at 50% 62%, rgba(236, 185, 118, 0.055) 0%, rgba(17, 17, 17, 0) 72%);
+  --ws-surface: var(--fabric-surface, #191919);
+  --ws-panel: var(--fabric-panel, #202020);
+  --ws-bowl-bg: #141416;
+  --ws-bowl-rim: rgba(255, 255, 255, 0.11);
+  --ws-bowl-grid: rgba(255, 255, 255, 0.035);
+  --ws-title-fill: #ebe8e1;
+  --ws-title-stroke: rgba(255, 255, 255, 0.16);
+  --ws-snow-top: #ffffff;
+  --ws-snow-mid: #e8f1fb;
+  --ws-snow-shade: #b8cde3;
+  --ws-snow-outline: rgba(255, 255, 255, 0.22);
+  --ws-snow-shadow: rgba(0, 0, 0, 0.42);
+  --ws-accent: #e9b86b;
+  --ws-accent-soft: rgba(233, 184, 107, 0.14);
+  --ws-danger: #ff7a7a;
+  --ws-dither-dot: rgba(255, 255, 255, 0.09);
+  --ws-veil-bg: rgba(17, 17, 19, 0.68);
+  --ws-badge-bg: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] {
+  --ws-bg: var(--fabric-page, #ffffff);
+  --ws-bg-glow: radial-gradient(75% 48% at 50% 0%, rgba(147, 197, 253, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
+  --ws-bg-warm: radial-gradient(45% 40% at 50% 65%, rgba(234, 179, 8, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+  --ws-surface: var(--fabric-surface, #ffffff);
+  --ws-panel: var(--fabric-panel, #fbfbfb);
+  --ws-bowl-bg: #f6f7f9;
+  --ws-bowl-rim: #e4e6eb;
+  --ws-bowl-grid: rgba(30, 30, 30, 0.04);
+  --ws-title-fill: #202630;
+  --ws-title-stroke: rgba(30, 41, 59, 0.14);
+  --ws-snow-top: #ffffff;
+  --ws-snow-mid: #eef6ff;
+  --ws-snow-shade: #9fc0df;
+  --ws-snow-outline: rgba(110, 155, 205, 0.52);
+  --ws-snow-shadow: rgba(30, 58, 95, 0.22);
+  --ws-accent: #b86e1c;
+  --ws-accent-soft: rgba(184, 110, 28, 0.11);
+  --ws-danger: #e7000b;
+  --ws-dither-dot: rgba(30, 30, 30, 0.08);
+  --ws-veil-bg: rgba(255, 255, 255, 0.72);
+  --ws-badge-bg: rgba(0, 0, 0, 0.04);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--ws-bg);
+  color: var(--fabric-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  transition: background-color 0.35s var(--fabric-ease-out), color 0.35s var(--fabric-ease-out);
+  overflow-x: hidden;
+}
+
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background-image: var(--ws-bg-glow), var(--ws-bg-warm);
+}
+
+/* Background Snow Canvas */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Fabric Kit Pull Cord hanging from top-right ceiling */
+.cord-dock {
+  position: fixed;
+  top: 0;
+  right: clamp(14px, 4vw, 44px);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+}
+
+.cord-hint {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--fabric-text-dim);
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.85;
+  transition: opacity 0.25s ease;
+}
+
+/* Main Layout matching user's sketch */
+.page-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(22px, 3.6vh, 40px) clamp(14px, 3vw, 28px) clamp(24px, 3.6vh, 38px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(14px, 2.2vh, 22px);
+}
+
+/* Header & Snow-Capped "冬至快乐" */
+.ws-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.ws-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fabric-text-dim);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--ws-badge-bg);
+  box-shadow: var(--fabric-edge);
+}
+
+.ws-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ws-accent);
+  box-shadow: 0 0 8px var(--ws-accent);
+}
+
+.snow-title-btn {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  width: min(520px, 92vw);
+  margin: 2px auto 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.28s var(--fabric-ease-spring);
+}
+
+.snow-title-btn:hover {
+  transform: translateY(-1px);
+}
+
+.snow-title-btn:active {
+  transform: scale(0.985);
+}
+
+.snow-title-btn:focus-visible {
+  outline: var(--fabric-focus);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.snow-title-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.snow-title-text {
+  font-family: "SiyinSong", "Songti SC", "Noto Serif SC", "STSong", "SimSun", Georgia, serif;
+  font-weight: 700;
+  font-size: 86px;
+  letter-spacing: 0.14em;
+  fill: var(--ws-title-fill);
+  stroke: var(--ws-title-stroke);
+  stroke-width: 1.2;
+}
+
+.ws-subtitle {
+  font-size: clamp(14.5px, 1.9vw, 17px);
+  color: var(--fabric-text-mid);
+  letter-spacing: 0.08em;
+  font-weight: 400;
+}
+
+.ws-subtitle strong {
+  color: var(--fabric-text);
+  font-weight: 600;
+}
+
+/* ============================================================
+ * Center Game Window (Fabric Kit Panel + Wide Frame per sketch)
+ * ============================================================ */
+.game-window {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  background: var(--ws-panel);
+  border-radius: var(--fabric-radius, 15px);
+  box-shadow: var(--fabric-edge), 0 24px 64px -26px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transition: background-color 0.35s var(--fabric-ease-out), box-shadow 0.35s ease;
+}
+
+[data-theme="light"] .game-window {
+  box-shadow: var(--fabric-panel-edge), 0 18px 46px -28px rgba(15, 23, 42, 0.16);
+}
+
+/* Subtle Fabric Kit 4x4 dither top bar */
+.window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--fabric-hairline);
+  background-color: var(--ws-surface);
+  background-image: radial-gradient(var(--ws-dither-dot) 1px, transparent 0);
+  background-size: 6px 6px;
+  flex-wrap: wrap;
+}
+
+.bar-scores {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: calc(30px * var(--fabric-roundness, 0.4));
+  background: var(--ws-panel);
+  box-shadow: var(--fabric-edge);
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--fabric-text-dim);
+  letter-spacing: 0.06em;
+}
+
+.stat-value {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--fabric-text);
+}
+
+.stat-chip.accent .stat-value {
+  color: var(--ws-accent);
+}
+
+.bar-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 4px 10px;
+  border-radius: calc(34px * var(--fabric-roundness, 0.4));
+  background: var(--ws-panel);
+  box-shadow: var(--fabric-edge);
+}
+
+.next-thumb-wrap {
+  width: 38px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.next-thumb-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.next-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.next-kicker {
+  font-size: 10px;
+  color: var(--fabric-text-dim);
+  letter-spacing: 0.06em;
+}
+
+.next-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fabric-text);
+}
+
+.bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Fabric-style tactile buttons */
+.fui-btn {
+  appearance: none;
+  border: 0;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: calc(32px * var(--fabric-roundness, 0.4));
+  background: var(--fabric-raised);
+  color: var(--fabric-text);
+  box-shadow: var(--fabric-edge);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.16s var(--fabric-ease-spring), background-color 0.18s ease, color 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fui-btn:hover {
+  background: var(--fabric-raised-hi);
+}
+
+.fui-btn:active {
+  transform: scale(0.95);
+  background: var(--fabric-raised-press);
+}
+
+.fui-btn:focus-visible {
+  outline: var(--fabric-focus);
+  outline-offset: 2px;
+}
+
+.fui-btn.primary {
+  background: var(--fabric-text);
+  color: var(--fabric-page);
+  box-shadow: none;
+  padding: 0 18px;
+  height: 38px;
+  border-radius: calc(38px * var(--fabric-roundness, 0.4));
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fui-btn.primary:hover {
+  background: var(--fabric-primary-hover);
+}
+
+/* Inner Split Stage: Physics Bowl + Evolution Ledger */
+.window-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  min-height: 540px;
+}
+
+.bowl-column {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: var(--ws-bowl-bg);
+  background-image:
+    linear-gradient(to right, var(--ws-bowl-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ws-bowl-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-right: 1px solid var(--fabric-hairline);
+  overflow: hidden;
+}
+
+.bowl-frame {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 420 / 536;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.14);
+  box-shadow: inset 0 0 0 1.5px var(--ws-bowl-rim);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+
+[data-theme="light"] .bowl-frame {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Click-to-start veil & Game Over overlay */
+.stage-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: var(--ws-veil-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 0.28s var(--fabric-ease-out), visibility 0.28s;
+}
+
+.stage-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.overlay-card {
+  width: min(310px, 92%);
+  padding: 22px 20px;
+  border-radius: var(--fabric-radius, 15px);
+  background: var(--fabric-card);
+  box-shadow: var(--fabric-edge), 0 16px 40px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.overlay-hero-sprite {
+  width: 112px;
+  height: 82px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
+  animation: float-dumpling 3.2s ease-in-out infinite;
+}
+
+@keyframes float-dumpling {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+.overlay-title {
+  font-family: "SiyinSong", "Songti SC", "Noto Serif SC", serif;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--fabric-text);
+  letter-spacing: 0.08em;
+}
+
+.overlay-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--fabric-text-mid);
+}
+
+.overlay-score-box {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--ws-surface);
+  box-shadow: var(--fabric-edge);
+}
+
+.overlay-score-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.overlay-score-item span {
+  font-size: 11px;
+  color: var(--fabric-text-dim);
+}
+
+.overlay-score-item strong {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 18px;
+  color: var(--fabric-text);
+}
+
+.overlay-score-item strong.accent {
+  color: var(--ws-accent);
+}
+
+/* Side Panel: 11-Tier Dumpling Evolution Codex */
+.codex-column {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 12px;
+  gap: 10px;
+  background: var(--ws-panel);
+}
+
+.codex-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--fabric-hairline);
+}
+
+.codex-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--fabric-text);
+}
+
+.codex-progress {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--fabric-text-dim);
+}
+
+.codex-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.codex-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 8px;
+  border-radius: var(--fabric-cell-radius, 10px);
+  background: var(--ws-surface);
+  box-shadow: var(--fabric-edge);
+  transition: transform 0.2s var(--fabric-ease-spring), background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.codex-row.locked {
+  opacity: 0.45;
+}
+
+.codex-row.unlocked {
+  opacity: 1;
+}
+
+.codex-row.latest {
+  background: var(--ws-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--ws-accent);
+}
+
+.codex-lv {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--fabric-text-dim);
+  width: 22px;
+  flex: none;
+}
+
+.codex-thumb {
+  width: 34px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.codex-row.locked .codex-thumb {
+  filter: grayscale(0.85) brightness(0.75);
+}
+
+.codex-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.codex-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fabric-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.codex-pts {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--fabric-text-dim);
+  flex: none;
+}
+
+.codex-foot {
+  padding-top: 8px;
+  border-top: 1px solid var(--fabric-hairline);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--fabric-text-dim);
+}
+
+/* Victory Toast Banner */
+.king-banner {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  z-index: 20;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--fabric-card);
+  color: var(--ws-accent);
+  box-shadow: inset 0 0 0 1px var(--ws-accent), 0 10px 28px rgba(0, 0, 0, 0.4);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.35s var(--fabric-ease-spring);
+  white-space: nowrap;
+}
+
+.king-banner.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Footer matching sketch */
+.ws-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.ws-coming-soon {
+  font-family: "SiyinSong", "Songti SC", "Noto Serif SC", serif;
+  font-size: clamp(16px, 2.2vw, 21px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--fabric-text);
+}
+
+.ws-meta-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--fabric-text-dim);
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+.ws-meta-links a {
+  color: var(--fabric-text-mid);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--fabric-line);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.ws-meta-links a:hover {
+  color: var(--fabric-text);
+  border-color: var(--fabric-text);
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  .window-stage {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .bowl-column {
+    border-right: 0;
+    border-bottom: 1px solid var(--fabric-hairline);
+    padding: 12px;
+  }
+
+  .codex-list {
+    grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    max-height: none;
+  }
+
+  .cord-dock {
+    right: 10px;
+  }
+
+  .cord-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay-hero-sprite {
+    animation: none;
+  }
+}
