@@ -14,6 +14,100 @@
   <!-- Background drifting winter snow -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
+  <!-- Optional Winter Solstice Wooden Table Backdrop -->
+  <div class="table-backdrop" id="table-backdrop" aria-hidden="true">
+    <div class="table-atmosphere"></div>
+    <div class="table-surface">
+      <svg class="table-wood-svg" viewBox="0 0 1440 520" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="tableTopGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--ws-table-far)"/>
+            <stop offset="52%" stop-color="var(--ws-table-mid)"/>
+            <stop offset="100%" stop-color="var(--ws-table-near)"/>
+          </linearGradient>
+          <radialGradient id="tableLampGlow" cx="50%" cy="18%" r="54%">
+            <stop offset="0%" stop-color="var(--ws-table-lamp)" stop-opacity="0.34"/>
+            <stop offset="58%" stop-color="var(--ws-table-lamp)" stop-opacity="0.09"/>
+            <stop offset="100%" stop-color="var(--ws-table-lamp)" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="tableRunnerGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--ws-table-runner)" stop-opacity="0.52"/>
+            <stop offset="100%" stop-color="var(--ws-table-runner)" stop-opacity="0.82"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Perspective tabletop plane -->
+        <polygon points="0,0 1440,0 1440,520 0,520" fill="url(#tableTopGrad)"/>
+
+        <!-- Subtle wood plank seams & organic grain lines -->
+        <g stroke="var(--ws-table-seam)" stroke-width="1.4" opacity="0.52">
+          <line x1="0" y1="92" x2="1440" y2="92"/>
+          <line x1="0" y1="210" x2="1440" y2="210"/>
+          <line x1="0" y1="348" x2="1440" y2="348"/>
+        </g>
+        <g fill="none" stroke="var(--ws-table-grain)" stroke-linecap="round" opacity="0.46">
+          <path d="M-20,34 Q360,26 720,36 T1460,30" stroke-width="2"/>
+          <path d="M-20,64 Q420,72 860,60 T1460,68" stroke-width="1.4"/>
+          <path d="M-20,132 Q320,122 680,136 T1460,128" stroke-width="2.2"/>
+          <path d="M-20,174 Q480,184 940,170 T1460,180" stroke-width="1.5"/>
+          <path d="M-20,256 Q380,244 780,262 T1460,250" stroke-width="2.4"/>
+          <path d="M-20,306 Q460,318 920,300 T1460,314" stroke-width="1.6"/>
+          <path d="M-20,398 Q360,386 760,404 T1460,392" stroke-width="2.6"/>
+          <path d="M-20,456 Q500,468 980,450 T1460,464" stroke-width="1.8"/>
+        </g>
+
+        <!-- Woven linen table runner framed under the game window -->
+        <polygon points="315,0 1125,0 1185,520 255,520" fill="url(#tableRunnerGrad)"/>
+        <line x1="330" y1="0" x2="272" y2="520" stroke="var(--ws-table-runner-edge)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.65"/>
+        <line x1="1110" y1="0" x2="1168" y2="520" stroke="var(--ws-table-runner-edge)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.65"/>
+
+        <!-- Overhead winter lamp pool -->
+        <rect x="0" y="0" width="1440" height="520" fill="url(#tableLampGlow)"/>
+
+        <!-- Back horizon rim highlight -->
+        <rect x="0" y="0" width="1440" height="2.5" fill="var(--ws-table-rim)" opacity="0.72"/>
+      </svg>
+
+      <!-- Side tabletop props (visible on wider viewports, outside the game window) -->
+      <div class="table-prop table-prop-left">
+        <svg viewBox="0 0 210 150" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ceramic vinegar dipping saucer -->
+          <ellipse cx="92" cy="64" rx="54" ry="26" fill="rgba(0,0,0,0.28)"/>
+          <ellipse cx="90" cy="58" rx="52" ry="24" fill="var(--ws-prop-ceramic)" stroke="var(--ws-prop-rim)" stroke-width="1.5"/>
+          <ellipse cx="90" cy="57" rx="38" ry="16" fill="var(--ws-prop-vinegar)"/>
+          <path d="M64,53 Q78,46 98,48" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round"/>
+          <!-- Chopstick rest -->
+          <rect x="44" y="102" width="30" height="11" rx="5" fill="var(--ws-prop-ceramic)" stroke="var(--ws-prop-rim)" stroke-width="1.2"/>
+          <!-- Pair of wooden chopsticks -->
+          <g stroke-linecap="round">
+            <line x1="22" y1="118" x2="188" y2="96" stroke="rgba(0,0,0,0.25)" stroke-width="5.5"/>
+            <line x1="22" y1="115" x2="188" y2="93" stroke="var(--ws-prop-chopstick)" stroke-width="4.4"/>
+            <line x1="26" y1="130" x2="192" y2="112" stroke="rgba(0,0,0,0.25)" stroke-width="5.5"/>
+            <line x1="26" y1="127" x2="192" y2="109" stroke="var(--ws-prop-chopstick)" stroke-width="4.4"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="table-prop table-prop-right">
+        <svg viewBox="0 0 180 175" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft rising tea steam -->
+          <g class="tea-steam" fill="none" stroke="var(--ws-prop-steam)" stroke-width="2.4" stroke-linecap="round">
+            <path class="steam-1" d="M78,56 C70,40 86,28 78,12"/>
+            <path class="steam-2" d="M94,52 C102,36 86,24 94,8"/>
+            <path class="steam-3" d="M108,58 C102,44 114,34 108,20"/>
+          </g>
+          <!-- Warm winter ceramic teacup -->
+          <ellipse cx="94" cy="138" rx="46" ry="18" fill="rgba(0,0,0,0.3)"/>
+          <path d="M54,84 L58,126 C60,139 124,139 126,126 L130,84 Z" fill="var(--ws-prop-cup)" stroke="var(--ws-prop-rim)" stroke-width="1.4"/>
+          <ellipse cx="92" cy="84" rx="38" ry="14" fill="var(--ws-prop-ceramic)" stroke="var(--ws-prop-rim)" stroke-width="1.4"/>
+          <ellipse cx="92" cy="85" rx="31" ry="10.5" fill="var(--ws-prop-tea)"/>
+          <path d="M72,82 Q88,77 108,81" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="table-front-edge"></div>
+  </div>
+
   <!-- Fabric Kit Pull Cord: pull down to click & switch Dark Winter Night / Light Snow Day -->
   <div class="cord-dock fui-pull-cord" title="向下拉动拉绳，切换冬夜 / 雪昼主题">
     <div class="pcd" id="theme-cord" style="--pcd-len: 108px">
@@ -158,6 +252,13 @@
         </div>
 
         <div class="bar-actions">
+          <button type="button" class="fui-btn toggle-btn" id="btn-table" aria-pressed="false" title="开关背景木桌场景">
+            <svg class="btn-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1.5 5.2h13l-1 2.3H2.5l-1-2.3Z"/>
+              <path d="M3.4 7.5v5.3M12.6 7.5v5.3M5.3 7.5v3.2M10.7 7.5v3.2"/>
+            </svg>
+            <span>桌子背景</span>
+          </button>
           <button type="button" class="fui-btn" id="btn-sound" aria-pressed="true" title="开关合成音效">
             <span id="sound-icon" aria-hidden="true">🔊</span>
             <span id="sound-label">音效</span>

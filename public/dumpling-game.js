@@ -1002,8 +1002,35 @@ function initDumplingGame(snow) {
 }
 
 /* ============================================================
+ * Optional Wooden Dining Table Backdrop Toggle
+ * ============================================================ */
+function initTableBackdrop() {
+  const btn = document.getElementById("btn-table");
+  let enabled = localStorage.getItem("ws-bg-table") === "on";
+
+  function apply(flag) {
+    enabled = Boolean(flag);
+    document.documentElement.setAttribute("data-bg-table", enabled ? "on" : "off");
+    localStorage.setItem("ws-bg-table", enabled ? "on" : "off");
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(enabled));
+      btn.title = enabled ? "关闭背景木桌场景" : "在背景加上冬至木桌";
+    }
+  }
+
+  apply(enabled);
+
+  if (btn) {
+    btn.addEventListener("click", () => {
+      apply(!enabled);
+    });
+  }
+}
+
+/* ============================================================
  * Boot
  * ============================================================ */
 const snow = initSnowfall();
 initThemeCord(snow);
+initTableBackdrop();
 initDumplingGame(snow);
